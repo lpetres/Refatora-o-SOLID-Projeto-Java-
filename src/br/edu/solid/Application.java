@@ -8,8 +8,12 @@ public class Application {
         EstrategiaDesconto estrategia = new DescontoVIP();
         DescontoService descontoService = new DescontoService(estrategia);
         NotificacaoService notificacaoService = new EmailNotificacaoService();
-        PedidoService pedidoService = new PedidoService(descontoService, notificacaoService);
 
-        pedidoService.fecharPedido(pedido);
+        double valorFinal = descontoService.calcularValorFinal(pedido.getValor());
+        
+        notificacaoService.notificar(
+                pedido.getCliente(),
+                "Seu pedido foi fechado no valor de R$ " + valorFinal
+        );
     }
 }
